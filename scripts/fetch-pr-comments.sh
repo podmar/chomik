@@ -46,6 +46,14 @@ echo "Fetching comments for PR #$PR_NUMBER in $REPO..."
     gh api "repos/$REPO/issues/$PR_NUMBER/comments" --jq '.[] | "### \(.user.login)\n\n\(.body)\n\n---\n"'
   fi
 
+  # Review summary bodies (submitted with APPROVE / REQUEST_CHANGES / COMMENT reviews)
+  REVIEW_COUNT=$(gh api "repos/$REPO/pulls/$PR_NUMBER/reviews" --jq '[.[] | select(.body != "")] | length')
+  if [ "$REVIEW_COUNT" -gt 0 ]; then
+    echo "## Review Summaries"
+    echo ""
+    gh api "repos/$REPO/pulls/$PR_NUMBER/reviews" --jq '.[] | select(.body != "") | "### \(.user.login) (\(.state))\n\n\(.body)\n\n---\n"'
+  fi
+
 } > "$OUTPUT"
 
-echo "Done — written to $OUTPUT ($((INLINE_COUNT + GENERAL_COUNT)) comments)"
+echo "Done — written to $OUTPUT ($((INLINE_COUNT + GENERAL_COUNT + REVIEW_COUNT)) comments)"

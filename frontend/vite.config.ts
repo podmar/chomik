@@ -1,0 +1,37 @@
+import { defineConfig } from "vitest/config";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import { VitePWA } from "vite-plugin-pwa";
+
+export default defineConfig({
+  plugins: [
+    react(),
+    tailwindcss(),
+    VitePWA({
+      registerType: "autoUpdate",
+      manifest: {
+        name: "homik",
+        short_name: "homik",
+        description: "Household inventory tracker",
+        theme_color: "#0f172a",
+        background_color: "#ffffff",
+        display: "standalone",
+      },
+    }),
+  ],
+  server: {
+    proxy: {
+      // Strip /api prefix and forward to FastAPI in development.
+      // Production uses VITE_API_URL env var instead.
+      "/api": {
+        target: "http://localhost:8000",
+        rewrite: (path) => path.replace(/^\/api/, ""),
+      },
+    },
+  },
+  test: {
+    environment: "jsdom",
+    globals: true,
+    setupFiles: ["./src/test/setup.ts"],
+  },
+});

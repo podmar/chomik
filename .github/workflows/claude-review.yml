@@ -50,10 +50,13 @@ jobs:
             - Security issues — especially data not scoped to household_id (critical)
             - Logic errors, missing DB constraints, unhandled edge cases (critical)
             - Missing input validation at API boundaries (important)
-            - Anything that would break the mobile/PWA experience (important)
-            - More idiomatic FastAPI/SQLModel/Python patterns (minor)
+            - Anything that would break the mobile/PWA experience — touch targets, viewport, offline behaviour (important)
+            - React patterns — hooks used correctly, no unnecessary effects, missing dependency arrays (minor, frontend)
+            - Accessibility basics — interactive elements labelled, inputs associated with labels (minor, frontend)
+            - More idiomatic FastAPI/SQLModel/Python patterns (minor, backend)
+            - More idiomatic React/TypeScript patterns (minor, frontend)
 
-            Skip pure style nits that Ruff handles automatically.
+            Skip pure style nits that Ruff (backend) or oxlint (frontend) handle automatically — both run in CI.
 
             When submitting with mcp__github__submit_pending_pull_request_review, set the body to
             three sections only — **Critical** (must fix before merge), **Minor** (worth addressing),
