@@ -1,7 +1,7 @@
 import { Routes, Route, NavLink } from 'react-router-dom'
 import { Home, ScanBarcode, ClockFading } from 'lucide-react'
 import ScanPage from './pages/ScanPage'
-import InventoryPage from './pages/InventoryPage'
+import InventoryPage from './features/inventory/InventoryPage'
 import ExpiringPage from './pages/ExpiringPage'
 
 const navItems = [
