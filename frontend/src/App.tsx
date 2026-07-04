@@ -1,14 +1,14 @@
-import { Routes, Route, NavLink } from 'react-router-dom'
-import { Home, ScanBarcode, ClockFading } from 'lucide-react'
-import ScanPage from './pages/ScanPage'
-import InventoryPage from './features/inventory/InventoryPage'
-import ExpiringPage from './pages/ExpiringPage'
+import { Routes, Route, NavLink } from "react-router-dom";
+import { Home, ScanBarcode, ClockFading } from "lucide-react";
+import ScanPage from "./pages/ScanPage";
+import InventoryPage from "./features/inventory/InventoryPage";
+import ExpiringPage from "./pages/ExpiringPage";
 
 const navItems = [
-  { to: '/', label: 'Inventory', icon: Home },
-  { to: '/scan', label: 'Scan', icon: ScanBarcode },
-  { to: '/expiring', label: 'Expiring', icon: ClockFading },
-]
+  { to: "/", label: "Inventory", icon: Home },
+  { to: "/scan", label: "Scan", icon: ScanBarcode },
+  { to: "/expiring", label: "Expiring", icon: ClockFading },
+];
 
 export default function App() {
   return (
@@ -26,10 +26,10 @@ export default function App() {
           <NavLink
             key={to}
             to={to}
-            end={to === '/'}
+            end={to === "/"}
             className={({ isActive }) =>
               `flex flex-1 flex-col items-center gap-1 py-3 text-xs font-medium transition-colors ${
-                isActive ? 'text-slate-900' : 'text-gray-400'
+                isActive ? "text-slate-900" : "text-gray-400"
               }`
             }
           >
@@ -39,5 +39,5 @@ export default function App() {
         ))}
       </nav>
     </div>
-  )
+  );
 }

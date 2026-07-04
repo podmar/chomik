@@ -1,8 +1,8 @@
-import { ChevronRight } from 'lucide-react'
-import type { Item } from '../../types/api'
+import { ChevronRight } from "lucide-react";
+import type { Item } from "../../types/api";
 
 interface Props {
-  item: Item
+  item: Item;
 }
 
 export default function ItemCard({ item }: Props) {
@@ -11,10 +11,11 @@ export default function ItemCard({ item }: Props) {
       <div>
         <p className="font-medium text-gray-900">{item.name}</p>
         <p className="text-sm text-gray-400">
-          {item.brand ? `${item.brand} · ` : ''}{item.unit}
+          {item.brand ? `${item.brand} · ` : ""}
+          {item.unit}
         </p>
       </div>
       <ChevronRight size={18} className="text-gray-300 shrink-0" />
     </div>
-  )
+  );
 }
