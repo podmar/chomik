@@ -46,7 +46,7 @@ The loop looks like this:
 ```
 homik/
 ├── backend/     # FastAPI app
-├── frontend/    # React PWA (coming soon)
+├── frontend/    # React PWA
 ├── docs/        # Spec and architecture notes
 ├── scripts/     # Developer workflow scripts
 ├── .claude/     # Claude Code commands and settings
@@ -57,7 +57,7 @@ homik/
 ## Development
 
 See [backend/README.md](backend/README.md) to run the API locally.
-Frontend setup instructions coming once scaffolded.
+See [frontend/README.md](frontend/README.md) to run the frontend locally.
 
 ## Running tests
 
